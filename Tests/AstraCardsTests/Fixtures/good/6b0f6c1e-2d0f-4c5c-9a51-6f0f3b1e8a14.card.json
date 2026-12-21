@@ -1,0 +1,75 @@
+{
+  "schema": "astra.card/1",
+  "catalog": "astra.catalog/1",
+  "id": "6b0f6c1e-2d0f-4c5c-9a51-6f0f3b1e8a14",
+  "title": "When should a reviewer be interrupted?",
+  "task": "task:00000000-0000-4000-8000-000000000001",
+  "supersedes": null,
+  "envelope": {
+    "producer": {
+      "agent": "sample",
+      "model": "fixture",
+      "effort": "medium",
+      "build": "demo-001"
+    },
+    "inputs": [
+      {
+        "kind": "library",
+        "path": "Projects/demo.md",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "kind": "web",
+        "ref": "docs page"
+      }
+    ],
+    "claims": {
+      "sawUntrusted": true
+    },
+    "harnessSig": null,
+    "keyId": null
+  },
+  "data": {
+    "choice": null
+  },
+  "root": "root",
+  "nodes": [
+    {
+      "id": "root",
+      "type": "decisionCard",
+      "question": "Which rule should the demo use for conflicting results?",
+      "selection": {
+        "$bind": "/choice"
+      },
+      "options": [
+        {
+          "id": "impact",
+          "label": "Ask when the outcome could change",
+          "pros": "Fewer interruptions",
+          "cons": "Subtle trends may take longer to notice"
+        },
+        {
+          "id": "review",
+          "label": "Review every mismatch",
+          "pros": "Catch patterns earlier",
+          "cons": "More interruptions"
+        }
+      ],
+      "allowNote": true,
+      "answer": "decide",
+      "children": []
+    }
+  ],
+  "answers": [
+    {
+      "action": "decide",
+      "ids": [
+        "impact",
+        "review"
+      ]
+    }
+  ],
+  "program": null,
+  "programLang": "jsx",
+  "fallback": "Choose which mismatches need immediate review."
+}

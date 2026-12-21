@@ -1,0 +1,114 @@
+{
+  "schema": "astra.card/1",
+  "catalog": "astra.catalog/1",
+  "id": "6b0f6c1e-2d0f-4c5c-9a51-6f0f3b1e8a12",
+  "title": "CPU ceiling for a particle renderer",
+  "task": "task:00000000-0000-4000-8000-000000000001",
+  "supersedes": null,
+  "envelope": {
+    "producer": {
+      "agent": "sample",
+      "model": "fixture",
+      "effort": "medium",
+      "build": "demo-001"
+    },
+    "inputs": [
+      {
+        "kind": "library",
+        "path": "Projects/demo.md",
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "kind": "web",
+        "ref": "docs page"
+      }
+    ],
+    "claims": {
+      "sawUntrusted": true
+    },
+    "harnessSig": null,
+    "keyId": null
+  },
+  "data": {
+    "choice": null,
+    "ceiling": 40
+  },
+  "root": "root",
+  "nodes": [
+    {
+      "id": "root",
+      "type": "decisionCard",
+      "question": "Which CPU ceiling for the renderer?",
+      "selection": {
+        "$bind": "/choice"
+      },
+      "options": [
+        {
+          "id": "cap-40",
+          "label": "40 percent",
+          "pros": "Fans stay quiet",
+          "cons": "Fewer particles",
+          "recommended": true
+        },
+        {
+          "id": "cap-60",
+          "label": "60 percent",
+          "pros": "Richer storms",
+          "cons": "Battery cost"
+        },
+        {
+          "id": "custom",
+          "label": "Custom"
+        }
+      ],
+      "allowNote": true,
+      "answer": "decide",
+      "children": [
+        "s1"
+      ]
+    },
+    {
+      "id": "s1",
+      "type": "slider",
+      "label": "Custom ceiling",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "value": {
+        "$bind": "/ceiling"
+      },
+      "visibleWhen": {
+        "$bind": "/choice",
+        "eq": "custom"
+      }
+    }
+  ],
+  "answers": [
+    {
+      "action": "decide",
+      "ids": [
+        "cap-40",
+        "cap-60",
+        "custom"
+      ],
+      "number": {
+        "path": "/ceiling",
+        "min": 20,
+        "max": 80,
+        "with": [
+          "custom"
+        ]
+      },
+      "authorizes": "Record the selected CPU ceiling in the demo plan",
+      "scope": {
+        "tool": "edit",
+        "paths": [
+          "Projects/demo/PLAN.md"
+        ]
+      }
+    }
+  ],
+  "program": "return null",
+  "programLang": "jsx",
+  "fallback": "Pick a CPU ceiling for the renderer: 40 percent (recommended), 60 percent, or a custom value."
+}
