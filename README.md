@@ -49,5 +49,3 @@ The GUI stores signing material in the macOS Keychain. Use a fresh folder for ex
 [Bridge tests](Tests/AstraCardsTests/BridgeTests.swift) cover a useful failure case. Undo a pending answer, submit again and reopen the store. Only the accepted answer should survive. The [journal tests](Tests/AstraCardsTests/JournalTests.swift) cover torn writes, locking and replay.
 
 The screenshot uses the real decision view with a preselected fixture and the optional note field disabled for SwiftUI image rendering. To regenerate it, run `ASTRA_PREVIEW_PNG="$PWD/docs/decision.png" swift test --filter decisionPreview`.
-
-Project by Rain, developed with AI assistance.
